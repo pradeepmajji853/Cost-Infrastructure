@@ -1,0 +1,35 @@
+%% CyberMindSpace: 1. LMS on one VPS
+flowchart TB
+  S["Students and admins<br/>web browser"]:::user
+  CDN["Optional CDN<br/>keeps video copies near students"]:::net
+  subgraph VPS["SECURITY BOUNDARY: one VPS"]
+    N["Nginx<br/>front door + HTTPS"]:::net
+    F["Website<br/>Next.js"]:::app
+    B["Backend<br/>Node.js + login"]:::app
+    X["FFmpeg<br/>makes video qualities"]:::comp
+    DB[("PostgreSQL<br/>accounts, progress")]:::store
+    V[("Server disk<br/>finished videos")]:::store
+  end
+  BK[("Cloudflare R2<br/>backups + original videos")]:::store
+  M["Uptime checker<br/>on another machine"]:::mon
+  EM["Email service"]:::app
+  S -->|pages| N
+  S -.->|video| CDN
+  CDN -.-> N
+  N --> F
+  N --> B
+  N --> V
+  B --> DB
+  B --> X
+  X --> V
+  B --> EM
+  DB -->|nightly copy| BK
+  M -.->|checks every minute| N
+
+  classDef user fill:#DCEBFF,stroke:#1D5FBF,color:#0B1F3A,stroke-width:1.5px
+  classDef app fill:#DDF5E7,stroke:#1E7F4F,color:#0B1F3A,stroke-width:1.5px
+  classDef store fill:#FFF0CC,stroke:#B27700,color:#0B1F3A,stroke-width:1.5px
+  classDef comp fill:#EADFFB,stroke:#6A3FB5,color:#0B1F3A,stroke-width:1.5px
+  classDef net fill:#D5F3F7,stroke:#0E7C8B,color:#0B1F3A,stroke-width:1.5px
+  classDef mon fill:#E9ECF0,stroke:#5A6675,color:#0B1F3A,stroke-width:1.5px
+  style VPS fill:#FFFFFF,stroke:#C0392B,stroke-width:2px,stroke-dasharray:6 4,color:#8E2417
