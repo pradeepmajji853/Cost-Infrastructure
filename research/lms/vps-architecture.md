@@ -93,3 +93,46 @@ Low and high usage only change this from 5,000 students upwards, when video need
 | **Total with GST** |  |  |  |  | ₹4,655 | ₹55,865 |
 
 With the VPS for the app and Bunny Stream for video instead: ₹10,348 a month on the Standard network or ₹4,109 on the Volume network, for the same 500 students.
+
+## 7. How it grows
+
+1. Move to a bigger plan (**vertical scaling**: one stronger computer). Takes minutes of downtime.
+2. Move video to a video service.
+3. Move the database to its own server.
+4. Add a second app server and a load balancer (**horizontal scaling**: more computers sharing the work).
+
+Each step is a manual project. Nothing grows by itself.
+
+## 8. Security
+
+- Open only web ports to the public. Allow admin login only with keys, never passwords.
+- Keep the database closed to the internet.
+- Install updates monthly. Nobody does this for you.
+- Keep backups with another company, and practise restoring one.
+- Give each video link a short life so it cannot be shared for ever.
+
+## 9. Advantages
+
+- Lowest bill and a price you know in advance
+- Generous traffic included
+- Easy for one developer to understand
+- Simple to move: it is ordinary Linux and Docker
+
+## 10. Disadvantages
+
+- One failure stops everything
+- You are the maintenance team: we estimate 12 to 16 hours a month at small size and 60 at 10,000 students
+- The intro price ends after the first term
+- Traffic above the limit makes the whole site slow
+- At 10,000 students it is cheapest on paper (₹28,818), but that means six servers to look after and no protection if one fails at exam time
+
+## 11. When to use it
+
+You have under 500 students, one technical person, a small budget, and can accept a few hours of downtime.
+
+## 12. When not to use it
+
+- A contract promises uptime
+- Hundreds of students watch at the same moment
+- Nobody on the team can fix a Linux server at night
+- You also want to run hacking labs. **Never put labs on this server**
