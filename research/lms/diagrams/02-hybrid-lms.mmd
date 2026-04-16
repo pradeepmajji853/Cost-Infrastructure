@@ -1,0 +1,37 @@
+%% CyberMindSpace: 2. Hybrid LMS
+flowchart TB
+  S["Students and admins<br/>web browser"]:::user
+  subgraph VID["Video: Bunny Stream"]
+    P["Delivery network<br/>sends video to students"]:::net
+    EN["Encoding<br/>makes video qualities"]:::comp
+    VS[("Video storage<br/>Singapore")]:::store
+  end
+  F["Website<br/>Vercel"]:::app
+  subgraph PRI["SECURITY BOUNDARY: private"]
+    LB["Render load balancer"]:::net
+    B["Backend copies<br/>login, courses, payments"]:::app
+    DB[("Managed PostgreSQL<br/>accounts, progress")]:::store
+  end
+  R[("Cloudflare R2<br/>originals + backups")]:::store
+  EM["Email service"]:::app
+  M["Logs and alerts"]:::mon
+  S -->|pages| F
+  S -->|"video, with a short-lived link"| P
+  F --> LB
+  LB --> B
+  B --> DB
+  B -->|creates links| P
+  EN --> VS
+  VS --> P
+  B -->|upload| EN
+  DB -->|copy| R
+  B --> EM
+  B -.-> M
+
+  classDef user fill:#DCEBFF,stroke:#1D5FBF,color:#0B1F3A,stroke-width:1.5px
+  classDef app fill:#DDF5E7,stroke:#1E7F4F,color:#0B1F3A,stroke-width:1.5px
+  classDef store fill:#FFF0CC,stroke:#B27700,color:#0B1F3A,stroke-width:1.5px
+  classDef comp fill:#EADFFB,stroke:#6A3FB5,color:#0B1F3A,stroke-width:1.5px
+  classDef net fill:#D5F3F7,stroke:#0E7C8B,color:#0B1F3A,stroke-width:1.5px
+  classDef mon fill:#E9ECF0,stroke:#5A6675,color:#0B1F3A,stroke-width:1.5px
+  style PRI fill:#FFFFFF,stroke:#C0392B,stroke-width:2px,stroke-dasharray:6 4,color:#8E2417
