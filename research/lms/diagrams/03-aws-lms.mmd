@@ -1,0 +1,39 @@
+%% CyberMindSpace: 3. LMS on AWS Mumbai
+flowchart TB
+  S["Students and admins<br/>web browser"]:::user
+  CF["CloudFront + web firewall<br/>delivers pages and video"]:::net
+  CO["Cognito<br/>login"]:::app
+  subgraph AWS["SECURITY BOUNDARY: your AWS account, Mumbai"]
+    S3V[("S3<br/>website, finished videos")]:::store
+    S3O[("S3<br/>original videos")]:::store
+    MC["MediaConvert<br/>makes video qualities"]:::comp
+    Q["SQS + Lambda<br/>to-do list and small helpers"]:::app
+    ALB["Load balancer<br/>shares the traffic"]:::net
+    subgraph PN["SECURITY BOUNDARY: private network"]
+      B["Backend containers<br/>ECS Fargate"]:::app
+      DB[("RDS PostgreSQL<br/>two zones + backups")]:::store
+      SM["Secrets Manager<br/>passwords and keys"]:::app
+    end
+    CW["CloudWatch<br/>logs and alerts"]:::mon
+  end
+  S --> CF
+  S --> CO
+  CF -->|pages, video| S3V
+  CF -->|requests| ALB
+  ALB --> B
+  B --> DB
+  B --> SM
+  B -->|new upload| S3O
+  S3O --> Q
+  Q --> MC
+  MC --> S3V
+  B -.-> CW
+
+  classDef user fill:#DCEBFF,stroke:#1D5FBF,color:#0B1F3A,stroke-width:1.5px
+  classDef app fill:#DDF5E7,stroke:#1E7F4F,color:#0B1F3A,stroke-width:1.5px
+  classDef store fill:#FFF0CC,stroke:#B27700,color:#0B1F3A,stroke-width:1.5px
+  classDef comp fill:#EADFFB,stroke:#6A3FB5,color:#0B1F3A,stroke-width:1.5px
+  classDef net fill:#D5F3F7,stroke:#0E7C8B,color:#0B1F3A,stroke-width:1.5px
+  classDef mon fill:#E9ECF0,stroke:#5A6675,color:#0B1F3A,stroke-width:1.5px
+  style AWS fill:#FFFFFF,stroke:#C0392B,stroke-width:2px,stroke-dasharray:6 4,color:#8E2417
+  style PN fill:#FFFFFF,stroke:#C0392B,stroke-width:2px,stroke-dasharray:6 4,color:#8E2417
