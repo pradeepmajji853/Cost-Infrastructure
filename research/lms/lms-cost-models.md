@@ -102,3 +102,368 @@ If an engineer hour costs ₹1,000 (our assumption, not a market survey), the VP
 | 1,000 | All on VPS, ₹5,991 | VPS + Bunny, ₹6,603 to ₹19,080 |
 | 5,000 | All on VPS, ₹17,558 | VPS + Bunny Volume, ₹21,353, or Hybrid with R2, ₹36,302, for less maintenance |
 | 10,000 | All on VPS, ₹28,818 | Hybrid with Volume or R2, ₹60,668 to ₹84,258. AWS at ₹2,03,481 if uptime or data location demands it |
+
+# Full tables
+
+## Budget VPS: 100 registered students
+
+| Item | Service and setup | Region | Unit price | Quantity | Monthly | Annual |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| Frontend hosting | Served by the application VPS |  | included |  | ₹0 | ₹0 |
+| Backend hosting | Hostinger KVM 4 renewal price | India | ₹2,399.00 / month | 1 | ₹2,399 | ₹28,788 |
+| Database | PostgreSQL on the same VPS |  | included |  | ₹0 | ₹0 |
+| Video storage | On the VPS disk |  | included |  | ₹0 | ₹0 |
+| Video encoding | FFmpeg on the VPS |  | included |  | ₹0 | ₹0 |
+| Video delivery | The VPS's included traffic |  | included |  | ₹0 | ₹0 |
+| Login and accounts | Built into the application |  | included |  | ₹0 | ₹0 |
+| Backups | Cloudflare R2 Standard storage, announced new price (used here) | Global | ₹1.71 / GB-month | 220 | ₹376 | ₹4,514 |
+| Monitoring | Self-hosted uptime checker |  | included |  | ₹0 | ₹0 |
+| Email | AWS SES email | Mumbai (ap-south-1) | ₹9.24 / 1,000 emails | 1 | ₹9 | ₹111 |
+| Domain and HTTPS certificate | Hostinger .com domain, regular yearly price | India | ₹1,499.00 / year | 0.1 | ₹125 | ₹1,499 |
+| Other: test server | Hostinger KVM 1 renewal price | India | ₹999.00 / month | 1 | ₹999 | ₹11,988 |
+| **Total before GST** |  |  |  |  | ₹3,908 | ₹46,900 |
+| GST 18% |  |  |  |  | ₹703 | ₹8,442 |
+| **Total with GST** |  |  |  |  | ₹4,612 | ₹55,342 |
+
+## Budget VPS: 500 registered students
+
+| Item | Service and setup | Region | Unit price | Quantity | Monthly | Annual |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| Frontend hosting | Served by the application VPS |  | included |  | ₹0 | ₹0 |
+| Backend hosting | Hostinger KVM 4 renewal price | India | ₹2,399.00 / month | 1 | ₹2,399 | ₹28,788 |
+| Database | PostgreSQL on the same VPS |  | included |  | ₹0 | ₹0 |
+| Video storage | On the VPS disk |  | included |  | ₹0 | ₹0 |
+| Video encoding | FFmpeg on the VPS |  | included |  | ₹0 | ₹0 |
+| Video delivery | The VPS's included traffic |  | included |  | ₹0 | ₹0 |
+| Login and accounts | Built into the application |  | included |  | ₹0 | ₹0 |
+| Backups | Cloudflare R2 Standard storage, announced new price (used here) | Global | ₹1.71 / GB-month | 220 | ₹376 | ₹4,514 |
+| Monitoring | Self-hosted uptime checker |  | included |  | ₹0 | ₹0 |
+| Email | AWS SES email | Mumbai (ap-south-1) | ₹9.24 / 1,000 emails | 5 | ₹46 | ₹555 |
+| Domain and HTTPS certificate | Hostinger .com domain, regular yearly price | India | ₹1,499.00 / year | 0.1 | ₹125 | ₹1,499 |
+| Other: test server | Hostinger KVM 1 renewal price | India | ₹999.00 / month | 1 | ₹999 | ₹11,988 |
+| **Total before GST** |  |  |  |  | ₹3,945 | ₹47,343 |
+| GST 18% |  |  |  |  | ₹710 | ₹8,522 |
+| **Total with GST** |  |  |  |  | ₹4,655 | ₹55,865 |
+
+## Budget VPS: 1,000 registered students
+
+| Item | Service and setup | Region | Unit price | Quantity | Monthly | Annual |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| Frontend hosting | Served by the application VPS |  | included |  | ₹0 | ₹0 |
+| Backend hosting | Hostinger KVM 8 renewal price | India | ₹4,399.00 / month | 1 | ₹4,399 | ₹52,788 |
+| Database | PostgreSQL on the same VPS |  | included |  | ₹0 | ₹0 |
+| Video storage | On the VPS disk |  | included |  | ₹0 | ₹0 |
+| Video encoding | FFmpeg on the VPS |  | included |  | ₹0 | ₹0 |
+| Video delivery | The VPS's included traffic |  | included |  | ₹0 | ₹0 |
+| Login and accounts | Built into the application |  | included |  | ₹0 | ₹0 |
+| Backups | Cloudflare R2 Standard storage, announced new price (used here) | Global | ₹1.71 / GB-month | 220 | ₹376 | ₹4,514 |
+| Monitoring | Self-hosted uptime checker |  | included |  | ₹0 | ₹0 |
+| Email | AWS SES email | Mumbai (ap-south-1) | ₹9.24 / 1,000 emails | 10 | ₹92 | ₹1,109 |
+| Domain and HTTPS certificate | Hostinger .com domain, regular yearly price | India | ₹1,499.00 / year | 0.1 | ₹125 | ₹1,499 |
+| Other: test server | Hostinger KVM 1 renewal price | India | ₹999.00 / month | 1 | ₹999 | ₹11,988 |
+| **Total before GST** |  |  |  |  | ₹5,991 | ₹71,898 |
+| GST 18% |  |  |  |  | ₹1,078 | ₹12,942 |
+| **Total with GST** |  |  |  |  | ₹7,070 | ₹84,839 |
+
+## Budget VPS: 5,000 registered students
+
+| Item | Service and setup | Region | Unit price | Quantity | Monthly | Annual |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| Frontend hosting | Served by the application VPS |  | included |  | ₹0 | ₹0 |
+| Backend hosting | Hostinger KVM 8 renewal price | India | ₹4,399.00 / month | 1 | ₹4,399 | ₹52,788 |
+| Database | Hostinger KVM 4 renewal price | India | ₹2,399.00 / month | 1 | ₹2,399 | ₹28,788 |
+| Video storage | On the VPS disk |  | included |  | ₹0 | ₹0 |
+| Video encoding | FFmpeg on the VPS |  | included |  | ₹0 | ₹0 |
+| Video delivery | Hostinger KVM 8 renewal price | India | ₹4,399.00 / month | 2 | ₹8,798 | ₹1,05,576 |
+| Login and accounts | Built into the application |  | included |  | ₹0 | ₹0 |
+| Backups | Cloudflare R2 Standard storage, announced new price (used here) | Global | ₹1.71 / GB-month | 220 | ₹376 | ₹4,514 |
+| Monitoring | Self-hosted uptime checker |  | included |  | ₹0 | ₹0 |
+| Email | AWS SES email | Mumbai (ap-south-1) | ₹9.24 / 1,000 emails | 50 | ₹462 | ₹5,545 |
+| Domain and HTTPS certificate | Hostinger .com domain, regular yearly price | India | ₹1,499.00 / year | 0.1 | ₹125 | ₹1,499 |
+| Other: test server | Hostinger KVM 1 renewal price | India | ₹999.00 / month | 1 | ₹999 | ₹11,988 |
+| **Total before GST** |  |  |  |  | ₹17,558 | ₹2,10,698 |
+| GST 18% |  |  |  |  | ₹3,160 | ₹37,926 |
+| **Total with GST** |  |  |  |  | ₹20,719 | ₹2,48,624 |
+
+## Budget VPS: 10,000 registered students
+
+| Item | Service and setup | Region | Unit price | Quantity | Monthly | Annual |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| Frontend hosting | Served by the application VPS |  | included |  | ₹0 | ₹0 |
+| Backend hosting | Hostinger KVM 8 renewal price | India | ₹4,399.00 / month | 2 | ₹8,798 | ₹1,05,576 |
+| Database | Hostinger KVM 8 renewal price | India | ₹4,399.00 / month | 1 | ₹4,399 | ₹52,788 |
+| Video storage | On the VPS disk |  | included |  | ₹0 | ₹0 |
+| Video encoding | FFmpeg on the VPS |  | included |  | ₹0 | ₹0 |
+| Video delivery | Hostinger KVM 8 renewal price | India | ₹4,399.00 / month | 3 | ₹13,197 | ₹1,58,364 |
+| Login and accounts | Built into the application |  | included |  | ₹0 | ₹0 |
+| Backups | Cloudflare R2 Standard storage, announced new price (used here) | Global | ₹1.71 / GB-month | 220 | ₹376 | ₹4,514 |
+| Monitoring | Self-hosted uptime checker |  | included |  | ₹0 | ₹0 |
+| Email | AWS SES email | Mumbai (ap-south-1) | ₹9.24 / 1,000 emails | 100 | ₹924 | ₹11,090 |
+| Domain and HTTPS certificate | Hostinger .com domain, regular yearly price | India | ₹1,499.00 / year | 0.1 | ₹125 | ₹1,499 |
+| Other: test server | Hostinger KVM 1 renewal price | India | ₹999.00 / month | 1 | ₹999 | ₹11,988 |
+| **Total before GST** |  |  |  |  | ₹28,818 | ₹3,45,819 |
+| GST 18% |  |  |  |  | ₹5,187 | ₹62,247 |
+| **Total with GST** |  |  |  |  | ₹34,006 | ₹4,08,067 |
+
+## Hybrid: 100 registered students
+
+| Item | Service and setup | Region | Unit price | Quantity | Monthly | Annual |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| Frontend hosting | Vercel Pro plan, per developer seat (includes $20 usage credit) | Global | ₹1,848.40 / seat-month | 1 | ₹1,848 | ₹22,181 |
+| Backend hosting | Render Web service 1 CPU, 2 GB | Singapore | ₹2,310.50 / month | 1 | ₹2,310 | ₹27,726 |
+| Backend workspace fee | Render Workspace: Pro | Singapore | ₹2,310.50 / month | 0 | ₹0 | ₹0 |
+| Database | Render PostgreSQL 1 GB RAM | Singapore | ₹1,755.98 / month | 1 | ₹1,756 | ₹21,072 |
+| Database storage | Render PostgreSQL storage | Singapore | ₹27.73 / GB-month | 10 | ₹277 | ₹3,327 |
+| Video storage | Bunny Stream storage, first region (Singapore) | Singapore | ₹0.92 / GB-month | 126 | ₹116 | ₹1,397 |
+| Video encoding | Bunny Stream standard encoding |  | included |  | ₹0 | ₹0 |
+| Video delivery | Bunny Stream delivery, Standard network, Asia and Oceania | Asia | ₹2.77 / GB | 540 | ₹1,497 | ₹17,966 |
+| Login and accounts | Built into the application |  | included |  | ₹0 | ₹0 |
+| Backups | Cloudflare R2 Standard storage, announced new price (used here) | Global | ₹1.71 / GB-month | 220 | ₹376 | ₹4,514 |
+| Monitoring | Suppliers' built-in logs and alerts |  | included |  | ₹0 | ₹0 |
+| Email | AWS SES email | Mumbai (ap-south-1) | ₹9.24 / 1,000 emails | 1 | ₹9 | ₹111 |
+| Domain and HTTPS certificate | Hostinger .com domain, regular yearly price | India | ₹1,499.00 / year | 0.1 | ₹125 | ₹1,499 |
+| Other: test backend | Render Web service 1 CPU, 2 GB | Singapore | ₹2,310.50 / month | 0 | ₹0 | ₹0 |
+| **Total before GST** |  |  |  |  | ₹8,316 | ₹99,793 |
+| GST 18% |  |  |  |  | ₹1,497 | ₹17,963 |
+| **Total with GST** |  |  |  |  | ₹9,813 | ₹1,17,756 |
+
+## Hybrid: 500 registered students
+
+| Item | Service and setup | Region | Unit price | Quantity | Monthly | Annual |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| Frontend hosting | Vercel Pro plan, per developer seat (includes $20 usage credit) | Global | ₹1,848.40 / seat-month | 1 | ₹1,848 | ₹22,181 |
+| Backend hosting | Render Web service 1 CPU, 2 GB | Singapore | ₹2,310.50 / month | 1 | ₹2,310 | ₹27,726 |
+| Backend workspace fee | Render Workspace: Pro | Singapore | ₹2,310.50 / month | 1 | ₹2,310 | ₹27,726 |
+| Database | Render PostgreSQL 1 CPU, 2 GB | Singapore | ₹3,696.80 / month | 1 | ₹3,697 | ₹44,362 |
+| Database storage | Render PostgreSQL storage | Singapore | ₹27.73 / GB-month | 10 | ₹277 | ₹3,327 |
+| Video storage | Bunny Stream storage, first region (Singapore) | Singapore | ₹0.92 / GB-month | 126 | ₹116 | ₹1,397 |
+| Video encoding | Bunny Stream standard encoding |  | included |  | ₹0 | ₹0 |
+| Video delivery | Bunny Stream delivery, Standard network, Asia and Oceania | Asia | ₹2.77 / GB | 2,700 | ₹7,486 | ₹89,832 |
+| Login and accounts | Built into the application |  | included |  | ₹0 | ₹0 |
+| Backups | Cloudflare R2 Standard storage, announced new price (used here) | Global | ₹1.71 / GB-month | 220 | ₹376 | ₹4,514 |
+| Monitoring | Suppliers' built-in logs and alerts |  | included |  | ₹0 | ₹0 |
+| Email | AWS SES email | Mumbai (ap-south-1) | ₹9.24 / 1,000 emails | 5 | ₹46 | ₹555 |
+| Domain and HTTPS certificate | Hostinger .com domain, regular yearly price | India | ₹1,499.00 / year | 0.1 | ₹125 | ₹1,499 |
+| Other: test backend | Render Web service 1 CPU, 2 GB | Singapore | ₹2,310.50 / month | 0 | ₹0 | ₹0 |
+| **Total before GST** |  |  |  |  | ₹18,593 | ₹2,23,118 |
+| GST 18% |  |  |  |  | ₹3,347 | ₹40,161 |
+| **Total with GST** |  |  |  |  | ₹21,940 | ₹2,63,280 |
+
+## Hybrid: 1,000 registered students
+
+| Item | Service and setup | Region | Unit price | Quantity | Monthly | Annual |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| Frontend hosting | Vercel Pro plan, per developer seat (includes $20 usage credit) | Global | ₹1,848.40 / seat-month | 2 | ₹3,697 | ₹44,362 |
+| Backend hosting | Render Web service 1 CPU, 2 GB | Singapore | ₹2,310.50 / month | 2 | ₹4,621 | ₹55,452 |
+| Backend workspace fee | Render Workspace: Pro | Singapore | ₹2,310.50 / month | 1 | ₹2,310 | ₹27,726 |
+| Database | Render PostgreSQL 1 CPU, 4 GB | Singapore | ₹5,083.10 / month | 1 | ₹5,083 | ₹60,997 |
+| Database storage | Render PostgreSQL storage | Singapore | ₹27.73 / GB-month | 20 | ₹555 | ₹6,654 |
+| Video storage | Bunny Stream storage, first region (Singapore) | Singapore | ₹0.92 / GB-month | 126 | ₹116 | ₹1,397 |
+| Video encoding | Bunny Stream standard encoding |  | included |  | ₹0 | ₹0 |
+| Video delivery | Bunny Stream delivery, Standard network, Asia and Oceania | Asia | ₹2.77 / GB | 5,400 | ₹14,972 | ₹1,79,664 |
+| Login and accounts | Built into the application |  | included |  | ₹0 | ₹0 |
+| Backups | Cloudflare R2 Standard storage, announced new price (used here) | Global | ₹1.71 / GB-month | 220 | ₹376 | ₹4,514 |
+| Monitoring | Suppliers' built-in logs and alerts |  | included |  | ₹0 | ₹0 |
+| Email | AWS SES email | Mumbai (ap-south-1) | ₹9.24 / 1,000 emails | 10 | ₹92 | ₹1,109 |
+| Domain and HTTPS certificate | Hostinger .com domain, regular yearly price | India | ₹1,499.00 / year | 0.1 | ₹125 | ₹1,499 |
+| Other: test backend | Render Web service 1 CPU, 2 GB | Singapore | ₹2,310.50 / month | 1 | ₹2,310 | ₹27,726 |
+| **Total before GST** |  |  |  |  | ₹34,258 | ₹4,11,101 |
+| GST 18% |  |  |  |  | ₹6,167 | ₹73,998 |
+| **Total with GST** |  |  |  |  | ₹40,425 | ₹4,85,099 |
+
+## Hybrid: 5,000 registered students
+
+| Item | Service and setup | Region | Unit price | Quantity | Monthly | Annual |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| Frontend hosting | Vercel Pro plan, per developer seat (includes $20 usage credit) | Global | ₹1,848.40 / seat-month | 2 | ₹3,697 | ₹44,362 |
+| Backend hosting | Render Web service 2 CPU, 4 GB | Singapore | ₹7,855.70 / month | 2 | ₹15,711 | ₹1,88,537 |
+| Backend workspace fee | Render Workspace: Pro | Singapore | ₹2,310.50 / month | 1 | ₹2,310 | ₹27,726 |
+| Database | Render PostgreSQL 2 CPU, 8 GB | Singapore | ₹9,242.00 / month | 1 | ₹9,242 | ₹1,10,904 |
+| Database storage | Render PostgreSQL storage | Singapore | ₹27.73 / GB-month | 50 | ₹1,386 | ₹16,636 |
+| Video storage | Bunny Stream storage, first region (Singapore) | Singapore | ₹0.92 / GB-month | 126 | ₹116 | ₹1,397 |
+| Video encoding | Bunny Stream standard encoding |  | included |  | ₹0 | ₹0 |
+| Video delivery | Bunny Stream delivery, Standard network, Asia and Oceania | Asia | ₹2.77 / GB | 27,000 | ₹74,860 | ₹8,98,322 |
+| Login and accounts | Built into the application |  | included |  | ₹0 | ₹0 |
+| Backups | Cloudflare R2 Standard storage, announced new price (used here) | Global | ₹1.71 / GB-month | 220 | ₹376 | ₹4,514 |
+| Monitoring | Suppliers' built-in logs and alerts |  | included |  | ₹0 | ₹0 |
+| Email | AWS SES email | Mumbai (ap-south-1) | ₹9.24 / 1,000 emails | 50 | ₹462 | ₹5,545 |
+| Domain and HTTPS certificate | Hostinger .com domain, regular yearly price | India | ₹1,499.00 / year | 0.1 | ₹125 | ₹1,499 |
+| Other: test backend | Render Web service 1 CPU, 2 GB | Singapore | ₹2,310.50 / month | 1 | ₹2,310 | ₹27,726 |
+| **Total before GST** |  |  |  |  | ₹1,10,597 | ₹13,27,168 |
+| GST 18% |  |  |  |  | ₹19,908 | ₹2,38,890 |
+| **Total with GST** |  |  |  |  | ₹1,30,505 | ₹15,66,058 |
+
+## Hybrid: 10,000 registered students
+
+| Item | Service and setup | Region | Unit price | Quantity | Monthly | Annual |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| Frontend hosting | Vercel Pro plan, per developer seat (includes $20 usage credit) | Global | ₹1,848.40 / seat-month | 3 | ₹5,545 | ₹66,542 |
+| Backend hosting | Render Web service 2 CPU, 4 GB | Singapore | ₹7,855.70 / month | 3 | ₹23,567 | ₹2,82,805 |
+| Backend workspace fee | Render Workspace: Pro | Singapore | ₹2,310.50 / month | 1 | ₹2,310 | ₹27,726 |
+| Database | Render PostgreSQL 2 CPU, 8 GB | Singapore | ₹9,242.00 / month | 2 | ₹18,484 | ₹2,21,808 |
+| Database storage | Render PostgreSQL storage | Singapore | ₹27.73 / GB-month | 200 | ₹5,545 | ₹66,542 |
+| Video storage | Bunny Stream storage, first region (Singapore) | Singapore | ₹0.92 / GB-month | 126 | ₹116 | ₹1,397 |
+| Video encoding | Bunny Stream standard encoding |  | included |  | ₹0 | ₹0 |
+| Video delivery | Bunny Stream delivery, Standard network, Asia and Oceania | Asia | ₹2.77 / GB | 54,000 | ₹1,49,720 | ₹17,96,645 |
+| Login and accounts | Built into the application |  | included |  | ₹0 | ₹0 |
+| Backups | Cloudflare R2 Standard storage, announced new price (used here) | Global | ₹1.71 / GB-month | 220 | ₹376 | ₹4,514 |
+| Monitoring | Suppliers' built-in logs and alerts |  | included |  | ₹0 | ₹0 |
+| Email | AWS SES email | Mumbai (ap-south-1) | ₹9.24 / 1,000 emails | 100 | ₹924 | ₹11,090 |
+| Domain and HTTPS certificate | Hostinger .com domain, regular yearly price | India | ₹1,499.00 / year | 0.1 | ₹125 | ₹1,499 |
+| Other: test backend | Render Web service 1 CPU, 2 GB | Singapore | ₹2,310.50 / month | 1 | ₹2,310 | ₹27,726 |
+| **Total before GST** |  |  |  |  | ₹2,09,025 | ₹25,08,295 |
+| GST 18% |  |  |  |  | ₹37,624 | ₹4,51,493 |
+| **Total with GST** |  |  |  |  | ₹2,46,649 | ₹29,59,789 |
+
+## AWS Mumbai: 100 registered students
+
+| Item | Service and setup | Region | Unit price | Quantity | Monthly | Annual |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| Frontend hosting | S3 + CloudFront |  | included |  | ₹0 | ₹0 |
+| Backend hosting | AWS EC2 t4g.medium (2 vCPU, 4 GB, ARM Linux) | Mumbai (ap-south-1) | ₹2.07 / hour | 730 | ₹1,511 | ₹18,135 |
+| Backend disk | AWS EBS gp3 disk | Mumbai (ap-south-1) | ₹8.43 / GB-month | 50 | ₹421 | ₹5,057 |
+| Database | AWS RDS PostgreSQL db.t4g.small (2 vCPU, 2 GB), one zone | Mumbai (ap-south-1) | ₹3.88 / hour | 730 | ₹2,834 | ₹34,003 |
+| Database storage | AWS RDS gp3 storage, one zone | Mumbai (ap-south-1) | ₹12.11 / GB-month | 20 | ₹242 | ₹2,906 |
+| Video storage, finished versions | AWS S3 Standard storage | Mumbai (ap-south-1) | ₹2.31 / GB-month | 126 | ₹291 | ₹3,493 |
+| Video storage, originals | AWS S3 Glacier Instant Retrieval storage | Mumbai (ap-south-1) | ₹0.46 / GB-month | 200 | ₹92 | ₹1,109 |
+| Video encoding, 720p | AWS MediaConvert Basic, HD output up to 30 fps | Mumbai (ap-south-1) | ₹1.39 / minute | 600 | ₹832 | ₹9,981 |
+| Video encoding, 480p + 360p | AWS MediaConvert Basic, SD output up to 30 fps | Mumbai (ap-south-1) | ₹0.69 / minute | 1,200 | ₹832 | ₹9,981 |
+| Video encoding, first library | AWS MediaConvert Basic, HD output up to 30 fps | Mumbai (ap-south-1) | ₹1.39 / minute | 12,000 | ₹0 | ₹16,636 |
+| Video delivery | CloudFront flat-rate plan: smallest one whose request and GB allowances both fit (see Usage) | Global | ₹1,386.30 / month | 1 | ₹1,386 | ₹16,636 |
+| Login and accounts | AWS Cognito Essentials, per monthly user beyond 10,000 free | Mumbai (ap-south-1) | ₹1.39 / user | 0 | ₹0 | ₹0 |
+| Backups | AWS RDS backup storage beyond the free allocation | Mumbai (ap-south-1) | ₹8.78 / GB-month | 20 | ₹176 | ₹2,107 |
+| Monitoring, logs | AWS CloudWatch Logs, data collected | Mumbai (ap-south-1) | ₹61.92 / GB | 5 | ₹310 | ₹3,715 |
+| Monitoring, alarms | AWS CloudWatch alarm | Mumbai (ap-south-1) | ₹9.24 / alarm-month | 10 | ₹92 | ₹1,109 |
+| Email | AWS SES email | Mumbai (ap-south-1) | ₹9.24 / 1,000 emails | 1 | ₹9 | ₹111 |
+| Domain and HTTPS certificate | Hostinger .com domain, regular yearly price | India | ₹1,499.00 / year | 0.1 | ₹125 | ₹1,499 |
+| Public addresses (IPv4) | AWS Public IPv4 address | Mumbai (ap-south-1) | ₹0.46 / hour | 730 | ₹337 | ₹4,048 |
+| Secrets | AWS Secrets Manager, per secret | Mumbai (ap-south-1) | ₹36.97 / secret-month | 5 | ₹185 | ₹2,218 |
+| Background jobs | AWS SQS requests (first million free) | Mumbai (ap-south-1) | ₹36.97 / million | 1 | ₹37 | ₹444 |
+| Other: test server | AWS EC2 t4g.small (2 vCPU, 2 GB, ARM Linux) | Mumbai (ap-south-1) | ₹1.04 / hour | 730 | ₹756 | ₹9,068 |
+| **Total before GST** |  |  |  |  | ₹10,468 | ₹1,42,256 |
+| GST 18% |  |  |  |  | ₹1,884 | ₹25,606 |
+| **Total with GST** |  |  |  |  | ₹12,353 | ₹1,67,862 |
+
+## AWS Mumbai: 500 registered students
+
+| Item | Service and setup | Region | Unit price | Quantity | Monthly | Annual |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| Frontend hosting | S3 + CloudFront |  | included |  | ₹0 | ₹0 |
+| Backend hosting | AWS EC2 t4g.medium (2 vCPU, 4 GB, ARM Linux) | Mumbai (ap-south-1) | ₹2.07 / hour | 730 | ₹1,511 | ₹18,135 |
+| Backend disk | AWS EBS gp3 disk | Mumbai (ap-south-1) | ₹8.43 / GB-month | 50 | ₹421 | ₹5,057 |
+| Database | AWS RDS PostgreSQL db.t4g.small (2 vCPU, 2 GB), one zone | Mumbai (ap-south-1) | ₹3.88 / hour | 730 | ₹2,834 | ₹34,003 |
+| Database storage | AWS RDS gp3 storage, one zone | Mumbai (ap-south-1) | ₹12.11 / GB-month | 20 | ₹242 | ₹2,906 |
+| Video storage, finished versions | AWS S3 Standard storage | Mumbai (ap-south-1) | ₹2.31 / GB-month | 126 | ₹291 | ₹3,493 |
+| Video storage, originals | AWS S3 Glacier Instant Retrieval storage | Mumbai (ap-south-1) | ₹0.46 / GB-month | 200 | ₹92 | ₹1,109 |
+| Video encoding, 720p | AWS MediaConvert Basic, HD output up to 30 fps | Mumbai (ap-south-1) | ₹1.39 / minute | 600 | ₹832 | ₹9,981 |
+| Video encoding, 480p + 360p | AWS MediaConvert Basic, SD output up to 30 fps | Mumbai (ap-south-1) | ₹0.69 / minute | 1,200 | ₹832 | ₹9,981 |
+| Video encoding, first library | AWS MediaConvert Basic, HD output up to 30 fps | Mumbai (ap-south-1) | ₹1.39 / minute | 12,000 | ₹0 | ₹16,636 |
+| Video delivery | CloudFront flat-rate plan: smallest one whose request and GB allowances both fit (see Usage) | Global | ₹1,386.30 / month | 1 | ₹1,386 | ₹16,636 |
+| Login and accounts | AWS Cognito Essentials, per monthly user beyond 10,000 free | Mumbai (ap-south-1) | ₹1.39 / user | 0 | ₹0 | ₹0 |
+| Backups | AWS RDS backup storage beyond the free allocation | Mumbai (ap-south-1) | ₹8.78 / GB-month | 20 | ₹176 | ₹2,107 |
+| Monitoring, logs | AWS CloudWatch Logs, data collected | Mumbai (ap-south-1) | ₹61.92 / GB | 10 | ₹619 | ₹7,431 |
+| Monitoring, alarms | AWS CloudWatch alarm | Mumbai (ap-south-1) | ₹9.24 / alarm-month | 10 | ₹92 | ₹1,109 |
+| Email | AWS SES email | Mumbai (ap-south-1) | ₹9.24 / 1,000 emails | 5 | ₹46 | ₹555 |
+| Domain and HTTPS certificate | Hostinger .com domain, regular yearly price | India | ₹1,499.00 / year | 0.1 | ₹125 | ₹1,499 |
+| Public addresses (IPv4) | AWS Public IPv4 address | Mumbai (ap-south-1) | ₹0.46 / hour | 730 | ₹337 | ₹4,048 |
+| Secrets | AWS Secrets Manager, per secret | Mumbai (ap-south-1) | ₹36.97 / secret-month | 5 | ₹185 | ₹2,218 |
+| Background jobs | AWS SQS requests (first million free) | Mumbai (ap-south-1) | ₹36.97 / million | 1 | ₹37 | ₹444 |
+| Other: test server | AWS EC2 t4g.small (2 vCPU, 2 GB, ARM Linux) | Mumbai (ap-south-1) | ₹1.04 / hour | 730 | ₹756 | ₹9,068 |
+| **Total before GST** |  |  |  |  | ₹10,815 | ₹1,46,415 |
+| GST 18% |  |  |  |  | ₹1,947 | ₹26,355 |
+| **Total with GST** |  |  |  |  | ₹12,762 | ₹1,72,770 |
+
+## AWS Mumbai: 1,000 registered students
+
+| Item | Service and setup | Region | Unit price | Quantity | Monthly | Annual |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| Frontend hosting | S3 + CloudFront |  | included |  | ₹0 | ₹0 |
+| Backend hosting | AWS EC2 t4g.large (2 vCPU, 8 GB, ARM Linux) | Mumbai (ap-south-1) | ₹4.14 / hour | 730 | ₹3,023 | ₹36,270 |
+| Backend disk | AWS EBS gp3 disk | Mumbai (ap-south-1) | ₹8.43 / GB-month | 50 | ₹421 | ₹5,057 |
+| Database | AWS RDS PostgreSQL db.t4g.medium (2 vCPU, 4 GB), one zone | Mumbai (ap-south-1) | ₹7.76 / hour | 730 | ₹5,667 | ₹68,006 |
+| Database storage | AWS RDS gp3 storage, one zone | Mumbai (ap-south-1) | ₹12.11 / GB-month | 20 | ₹242 | ₹2,906 |
+| Video storage, finished versions | AWS S3 Standard storage | Mumbai (ap-south-1) | ₹2.31 / GB-month | 126 | ₹291 | ₹3,493 |
+| Video storage, originals | AWS S3 Glacier Instant Retrieval storage | Mumbai (ap-south-1) | ₹0.46 / GB-month | 200 | ₹92 | ₹1,109 |
+| Video encoding, 720p | AWS MediaConvert Basic, HD output up to 30 fps | Mumbai (ap-south-1) | ₹1.39 / minute | 600 | ₹832 | ₹9,981 |
+| Video encoding, 480p + 360p | AWS MediaConvert Basic, SD output up to 30 fps | Mumbai (ap-south-1) | ₹0.69 / minute | 1,200 | ₹832 | ₹9,981 |
+| Video encoding, first library | AWS MediaConvert Basic, HD output up to 30 fps | Mumbai (ap-south-1) | ₹1.39 / minute | 12,000 | ₹0 | ₹16,636 |
+| Video delivery | CloudFront flat-rate plan: smallest one whose request and GB allowances both fit (see Usage) | Global | ₹1,386.30 / month | 1 | ₹1,386 | ₹16,636 |
+| Login and accounts | AWS Cognito Essentials, per monthly user beyond 10,000 free | Mumbai (ap-south-1) | ₹1.39 / user | 0 | ₹0 | ₹0 |
+| Backups | AWS RDS backup storage beyond the free allocation | Mumbai (ap-south-1) | ₹8.78 / GB-month | 20 | ₹176 | ₹2,107 |
+| Monitoring, logs | AWS CloudWatch Logs, data collected | Mumbai (ap-south-1) | ₹61.92 / GB | 15 | ₹929 | ₹11,146 |
+| Monitoring, alarms | AWS CloudWatch alarm | Mumbai (ap-south-1) | ₹9.24 / alarm-month | 10 | ₹92 | ₹1,109 |
+| Email | AWS SES email | Mumbai (ap-south-1) | ₹9.24 / 1,000 emails | 10 | ₹92 | ₹1,109 |
+| Domain and HTTPS certificate | Hostinger .com domain, regular yearly price | India | ₹1,499.00 / year | 0.1 | ₹125 | ₹1,499 |
+| Public addresses (IPv4) | AWS Public IPv4 address | Mumbai (ap-south-1) | ₹0.46 / hour | 730 | ₹337 | ₹4,048 |
+| Secrets | AWS Secrets Manager, per secret | Mumbai (ap-south-1) | ₹36.97 / secret-month | 5 | ₹185 | ₹2,218 |
+| Background jobs | AWS SQS requests (first million free) | Mumbai (ap-south-1) | ₹36.97 / million | 1 | ₹37 | ₹444 |
+| Other: test server | AWS EC2 t4g.small (2 vCPU, 2 GB, ARM Linux) | Mumbai (ap-south-1) | ₹1.04 / hour | 730 | ₹756 | ₹9,068 |
+| **Total before GST** |  |  |  |  | ₹15,516 | ₹2,02,823 |
+| GST 18% |  |  |  |  | ₹2,793 | ₹36,508 |
+| **Total with GST** |  |  |  |  | ₹18,308 | ₹2,39,331 |
+
+## AWS Mumbai: 5,000 registered students
+
+| Item | Service and setup | Region | Unit price | Quantity | Monthly | Annual |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| Frontend hosting | S3 + CloudFront |  | included |  | ₹0 | ₹0 |
+| Backend hosting, CPU | AWS Fargate, Linux ARM, per vCPU | Mumbai (ap-south-1) | ₹2.20 / vCPU-hour | 2,920 | ₹6,431 | ₹77,171 |
+| Backend hosting, memory | AWS Fargate, Linux ARM, per GB of memory | Mumbai (ap-south-1) | ₹0.24 / GB-hour | 5,840 | ₹1,409 | ₹16,904 |
+| Database | AWS RDS PostgreSQL db.t4g.large (2 vCPU, 8 GB), two zones | Mumbai (ap-south-1) | ₹30.87 / hour | 730 | ₹22,534 | ₹2,70,406 |
+| Database storage | AWS RDS gp3 storage, two zones | Mumbai (ap-south-1) | ₹24.21 / GB-month | 50 | ₹1,211 | ₹14,528 |
+| Video storage, finished versions | AWS S3 Standard storage | Mumbai (ap-south-1) | ₹2.31 / GB-month | 126 | ₹291 | ₹3,493 |
+| Video storage, originals | AWS S3 Glacier Instant Retrieval storage | Mumbai (ap-south-1) | ₹0.46 / GB-month | 200 | ₹92 | ₹1,109 |
+| Video encoding, 720p | AWS MediaConvert Basic, HD output up to 30 fps | Mumbai (ap-south-1) | ₹1.39 / minute | 600 | ₹832 | ₹9,981 |
+| Video encoding, 480p + 360p | AWS MediaConvert Basic, SD output up to 30 fps | Mumbai (ap-south-1) | ₹0.69 / minute | 1,200 | ₹832 | ₹9,981 |
+| Video encoding, first library | AWS MediaConvert Basic, HD output up to 30 fps | Mumbai (ap-south-1) | ₹1.39 / minute | 12,000 | ₹0 | ₹16,636 |
+| Video delivery | CloudFront flat-rate plan: smallest one whose request and GB allowances both fit (see Usage) | Global | ₹18,484.00 / month | 1 | ₹18,484 | ₹2,21,808 |
+| Login and accounts | AWS Cognito Essentials, per monthly user beyond 10,000 free | Mumbai (ap-south-1) | ₹1.39 / user | 0 | ₹0 | ₹0 |
+| Backups | AWS RDS backup storage beyond the free allocation | Mumbai (ap-south-1) | ₹8.78 / GB-month | 50 | ₹439 | ₹5,268 |
+| Monitoring, logs | AWS CloudWatch Logs, data collected | Mumbai (ap-south-1) | ₹61.92 / GB | 40 | ₹2,477 | ₹29,722 |
+| Monitoring, alarms | AWS CloudWatch alarm | Mumbai (ap-south-1) | ₹9.24 / alarm-month | 10 | ₹92 | ₹1,109 |
+| Email | AWS SES email | Mumbai (ap-south-1) | ₹9.24 / 1,000 emails | 50 | ₹462 | ₹5,545 |
+| Domain and HTTPS certificate | Hostinger .com domain, regular yearly price | India | ₹1,499.00 / year | 0.1 | ₹125 | ₹1,499 |
+| Public addresses (IPv4) | AWS Public IPv4 address | Mumbai (ap-south-1) | ₹0.46 / hour | 2,190 | ₹1,012 | ₹12,144 |
+| Secrets | AWS Secrets Manager, per secret | Mumbai (ap-south-1) | ₹36.97 / secret-month | 5 | ₹185 | ₹2,218 |
+| Background jobs | AWS SQS requests (first million free) | Mumbai (ap-south-1) | ₹36.97 / million | 1 | ₹37 | ₹444 |
+| Load balancer | AWS Application Load Balancer, hourly charge | Mumbai (ap-south-1) | ₹2.21 / hour | 730 | ₹1,612 | ₹19,349 |
+| Load balancer capacity | AWS Application Load Balancer capacity unit (LCU) | Mumbai (ap-south-1) | ₹0.74 / hour | 1,460 | ₹1,079 | ₹12,954 |
+| NAT Gateway, hours | AWS NAT Gateway, hourly charge | Mumbai (ap-south-1) | ₹5.18 / hour | 730 | ₹3,778 | ₹45,338 |
+| NAT Gateway, data | AWS NAT Gateway, data processed | Mumbai (ap-south-1) | ₹5.18 / GB | 100 | ₹518 | ₹6,211 |
+| Other: test server | AWS EC2 t4g.small (2 vCPU, 2 GB, ARM Linux) | Mumbai (ap-south-1) | ₹1.04 / hour | 730 | ₹756 | ₹9,068 |
+| **Total before GST** |  |  |  |  | ₹64,688 | ₹7,92,887 |
+| GST 18% |  |  |  |  | ₹11,644 | ₹1,42,720 |
+| **Total with GST** |  |  |  |  | ₹76,331 | ₹9,35,606 |
+
+## AWS Mumbai: 10,000 registered students
+
+| Item | Service and setup | Region | Unit price | Quantity | Monthly | Annual |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| Frontend hosting | S3 + CloudFront |  | included |  | ₹0 | ₹0 |
+| Backend hosting, CPU | AWS Fargate, Linux ARM, per vCPU | Mumbai (ap-south-1) | ₹2.20 / vCPU-hour | 5,840 | ₹12,862 | ₹1,54,342 |
+| Backend hosting, memory | AWS Fargate, Linux ARM, per GB of memory | Mumbai (ap-south-1) | ₹0.24 / GB-hour | 11,680 | ₹2,817 | ₹33,809 |
+| Database | AWS RDS PostgreSQL db.m7g.large (2 vCPU, 8 GB), two zones | Mumbai (ap-south-1) | ₹44.27 / hour | 730 | ₹32,317 | ₹3,87,798 |
+| Database storage | AWS RDS gp3 storage, two zones | Mumbai (ap-south-1) | ₹24.21 / GB-month | 100 | ₹2,421 | ₹29,057 |
+| Video storage, finished versions | AWS S3 Standard storage | Mumbai (ap-south-1) | ₹2.31 / GB-month | 126 | ₹291 | ₹3,493 |
+| Video storage, originals | AWS S3 Glacier Instant Retrieval storage | Mumbai (ap-south-1) | ₹0.46 / GB-month | 200 | ₹92 | ₹1,109 |
+| Video encoding, 720p | AWS MediaConvert Basic, HD output up to 30 fps | Mumbai (ap-south-1) | ₹1.39 / minute | 600 | ₹832 | ₹9,981 |
+| Video encoding, 480p + 360p | AWS MediaConvert Basic, SD output up to 30 fps | Mumbai (ap-south-1) | ₹0.69 / minute | 1,200 | ₹832 | ₹9,981 |
+| Video encoding, first library | AWS MediaConvert Basic, HD output up to 30 fps | Mumbai (ap-south-1) | ₹1.39 / minute | 12,000 | ₹0 | ₹16,636 |
+| Video delivery | CloudFront flat-rate plan: smallest one whose request and GB allowances both fit (see Usage) | Global | ₹1,34,009.00 / month | 1 | ₹1,34,009 | ₹16,08,108 |
+| Login and accounts | AWS Cognito Essentials, per monthly user beyond 10,000 free | Mumbai (ap-south-1) | ₹1.39 / user | 0 | ₹0 | ₹0 |
+| Backups | AWS RDS backup storage beyond the free allocation | Mumbai (ap-south-1) | ₹8.78 / GB-month | 100 | ₹878 | ₹10,536 |
+| Monitoring, logs | AWS CloudWatch Logs, data collected | Mumbai (ap-south-1) | ₹61.92 / GB | 80 | ₹4,954 | ₹59,445 |
+| Monitoring, alarms | AWS CloudWatch alarm | Mumbai (ap-south-1) | ₹9.24 / alarm-month | 10 | ₹92 | ₹1,109 |
+| Email | AWS SES email | Mumbai (ap-south-1) | ₹9.24 / 1,000 emails | 100 | ₹924 | ₹11,090 |
+| Domain and HTTPS certificate | Hostinger .com domain, regular yearly price | India | ₹1,499.00 / year | 0.1 | ₹125 | ₹1,499 |
+| Public addresses (IPv4) | AWS Public IPv4 address | Mumbai (ap-south-1) | ₹0.46 / hour | 2,190 | ₹1,012 | ₹12,144 |
+| Secrets | AWS Secrets Manager, per secret | Mumbai (ap-south-1) | ₹36.97 / secret-month | 5 | ₹185 | ₹2,218 |
+| Background jobs | AWS SQS requests (first million free) | Mumbai (ap-south-1) | ₹36.97 / million | 1 | ₹37 | ₹444 |
+| Load balancer | AWS Application Load Balancer, hourly charge | Mumbai (ap-south-1) | ₹2.21 / hour | 730 | ₹1,612 | ₹19,349 |
+| Load balancer capacity | AWS Application Load Balancer capacity unit (LCU) | Mumbai (ap-south-1) | ₹0.74 / hour | 2,190 | ₹1,619 | ₹19,430 |
+| NAT Gateway, hours | AWS NAT Gateway, hourly charge | Mumbai (ap-south-1) | ₹5.18 / hour | 730 | ₹3,778 | ₹45,338 |
+| NAT Gateway, data | AWS NAT Gateway, data processed | Mumbai (ap-south-1) | ₹5.18 / GB | 200 | ₹1,035 | ₹12,421 |
+| Other: test server | AWS EC2 t4g.small (2 vCPU, 2 GB, ARM Linux) | Mumbai (ap-south-1) | ₹1.04 / hour | 730 | ₹756 | ₹9,068 |
+| **Total before GST** |  |  |  |  | ₹2,03,481 | ₹24,58,405 |
+| GST 18% |  |  |  |  | ₹36,627 | ₹4,42,513 |
+| **Total with GST** |  |  |  |  | ₹2,40,107 | ₹29,00,918 |
