@@ -1,0 +1,41 @@
+%% CyberMindSpace: 9. Future LMS for 10,000 to 50,000 students
+flowchart TB
+  S["Students"]:::user
+  AD["Teachers and admins"]:::user
+  CDN["CDN + web firewall<br/>delivers almost all video"]:::net
+  subgraph PV["SECURITY BOUNDARY: private network"]
+    LB["Load balancer"]:::net
+    B["Backend<br/>2 to 10 copies, grows by itself"]:::app
+    AU["Login service"]:::app
+    Q["Queue<br/>to-do list for slow work"]:::app
+    WK["Background workers<br/>certificates, emails, reports"]:::comp
+    CA[("Cache<br/>answers to common questions")]:::store
+    DB[("Main database<br/>+ standby")]:::store
+    RR[("Read copy<br/>for reports")]:::store
+  end
+  V[("Object storage<br/>videos, files")]:::store
+  EN["Video encoding"]:::comp
+  M["Monitoring, alerts,<br/>cost tracking"]:::mon
+  S --> CDN
+  AD --> CDN
+  CDN --> LB
+  CDN --> V
+  LB --> B
+  B --> AU
+  B --> CA
+  B --> DB
+  DB --> RR
+  B --> Q
+  Q --> WK
+  Q --> EN
+  EN --> V
+  WK --> DB
+  B -.-> M
+
+  classDef user fill:#DCEBFF,stroke:#1D5FBF,color:#0B1F3A,stroke-width:1.5px
+  classDef app fill:#DDF5E7,stroke:#1E7F4F,color:#0B1F3A,stroke-width:1.5px
+  classDef store fill:#FFF0CC,stroke:#B27700,color:#0B1F3A,stroke-width:1.5px
+  classDef comp fill:#EADFFB,stroke:#6A3FB5,color:#0B1F3A,stroke-width:1.5px
+  classDef net fill:#D5F3F7,stroke:#0E7C8B,color:#0B1F3A,stroke-width:1.5px
+  classDef mon fill:#E9ECF0,stroke:#5A6675,color:#0B1F3A,stroke-width:1.5px
+  style PV fill:#FFFFFF,stroke:#C0392B,stroke-width:2px,stroke-dasharray:6 4,color:#8E2417
