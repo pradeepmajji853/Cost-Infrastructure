@@ -1,0 +1,44 @@
+%% CyberMindSpace: 4. Docker lab infrastructure
+flowchart TB
+  S["Student browser"]:::user
+  A["Website and backend<br/>login, courses, who may open what"]:::app
+  DB[("Database<br/>lab owner, start time, end time")]:::store
+  G["Lab gateway<br/>checks login, then connects"]:::net
+  LC["Lab controller<br/>create, extend, reset, destroy"]:::app
+  REG[("Image registry<br/>approved lab images")]:::store
+  M["Monitoring<br/>CPU, odd traffic, forgotten labs"]:::mon
+  subgraph LAB["SECURITY BOUNDARY: lab servers on a separate network"]
+    LB["Docker worker servers<br/>grow and shrink"]:::comp
+    subgraph T1["Student 1 private network"]
+      C1["Lab container"]:::comp
+      W1["Target app container"]:::comp
+    end
+    subgraph T2["Student 2 private network"]
+      C2["Lab container"]:::comp
+      W2["Target app container"]:::comp
+    end
+    NO["No route to internet,<br/>backend or other students"]:::net
+  end
+  S --> A
+  A --> DB
+  A --> LC
+  S -->|terminal or web page| G
+  G --> C1
+  G --> C2
+  C1 --- W1
+  C2 --- W2
+  LC --> LB
+  LB --> C1
+  LB --> C2
+  REG --> LB
+  C1 -.-x NO
+  C2 -.-x NO
+  LB -.-> M
+
+  classDef user fill:#DCEBFF,stroke:#1D5FBF,color:#0B1F3A,stroke-width:1.5px
+  classDef app fill:#DDF5E7,stroke:#1E7F4F,color:#0B1F3A,stroke-width:1.5px
+  classDef store fill:#FFF0CC,stroke:#B27700,color:#0B1F3A,stroke-width:1.5px
+  classDef comp fill:#EADFFB,stroke:#6A3FB5,color:#0B1F3A,stroke-width:1.5px
+  classDef net fill:#D5F3F7,stroke:#0E7C8B,color:#0B1F3A,stroke-width:1.5px
+  classDef mon fill:#E9ECF0,stroke:#5A6675,color:#0B1F3A,stroke-width:1.5px
+  style LAB fill:#FFFFFF,stroke:#C0392B,stroke-width:2px,stroke-dasharray:6 4,color:#8E2417
