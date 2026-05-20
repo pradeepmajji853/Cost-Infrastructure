@@ -1,0 +1,44 @@
+%% CyberMindSpace: 5. Virtual machine lab infrastructure
+flowchart TB
+  S["Student browser<br/>or VPN"]:::user
+  A["Website and backend<br/>login and permissions"]:::app
+  DB[("Database<br/>who has which machine")]:::store
+  G["Gateway<br/>remote desktop or VPN"]:::net
+  LC["Lab controller<br/>start, reset, delete"]:::app
+  IMG[("Golden images<br/>clean saved machines")]:::store
+  M["Monitoring + cost alerts"]:::mon
+  subgraph LAB["SECURITY BOUNDARY: lab account, separate from the website"]
+    subgraph N1["Student 1 private network"]
+      L1["Linux VM"]:::comp
+      W1["Windows VM"]:::comp
+    end
+    subgraph N2["Student 2 private network"]
+      L2["Linux VM"]:::comp
+      AD["Windows domain<br/>controller VM"]:::comp
+    end
+    DK[("Temporary disks<br/>deleted with the machine")]:::store
+    FW["Firewall<br/>blocks everything not listed"]:::net
+  end
+  S --> A
+  A --> DB
+  A --> LC
+  S --> G
+  G --> FW
+  FW --> L1
+  FW --> L2
+  L1 --- W1
+  L2 --- AD
+  LC --> IMG
+  IMG -->|fresh copy| N1
+  IMG -->|fresh copy| N2
+  N1 --- DK
+  N2 --- DK
+  LAB -.-> M
+
+  classDef user fill:#DCEBFF,stroke:#1D5FBF,color:#0B1F3A,stroke-width:1.5px
+  classDef app fill:#DDF5E7,stroke:#1E7F4F,color:#0B1F3A,stroke-width:1.5px
+  classDef store fill:#FFF0CC,stroke:#B27700,color:#0B1F3A,stroke-width:1.5px
+  classDef comp fill:#EADFFB,stroke:#6A3FB5,color:#0B1F3A,stroke-width:1.5px
+  classDef net fill:#D5F3F7,stroke:#0E7C8B,color:#0B1F3A,stroke-width:1.5px
+  classDef mon fill:#E9ECF0,stroke:#5A6675,color:#0B1F3A,stroke-width:1.5px
+  style LAB fill:#FFFFFF,stroke:#C0392B,stroke-width:2px,stroke-dasharray:6 4,color:#8E2417
