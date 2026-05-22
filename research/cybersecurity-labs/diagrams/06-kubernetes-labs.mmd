@@ -1,0 +1,49 @@
+%% CyberMindSpace: 6. Kubernetes lab infrastructure
+flowchart TB
+  S["Student browser"]:::user
+  LB["Load balancer"]:::net
+  subgraph K["SECURITY BOUNDARY: Kubernetes cluster (EKS)"]
+    CP["Control plane<br/>decides where labs run"]:::app
+    subgraph SYS["Trusted servers"]
+      IN["Ingress<br/>front door, checks login"]:::net
+      API["Lab controller"]:::app
+      CL["Cleaner<br/>deletes expired labs"]:::app
+    end
+    subgraph WK["SECURITY BOUNDARY: lab servers only"]
+      NS1["Student 1 space<br/>limits + blocked network"]:::comp
+      NS2["Student 2 space<br/>limits + blocked network"]:::comp
+      NS3["More spaces..."]:::comp
+      SB["Sandbox runtime (gVisor)<br/>extra wall around each lab"]:::comp
+    end
+    AS["Autoscaler<br/>adds and removes servers"]:::comp
+  end
+  A["Website and backend<br/>outside the cluster"]:::app
+  DB[("Database")]:::store
+  REG[("Image registry")]:::store
+  M["Logs, metrics, alerts"]:::mon
+  S --> A
+  A --> DB
+  A --> API
+  S --> LB
+  LB --> IN
+  IN --> NS1
+  IN --> NS2
+  API --> CP
+  CL --> CP
+  CP --> NS1
+  CP --> NS2
+  CP --> NS3
+  CP --> AS
+  REG --> WK
+  NS1 --- SB
+  NS2 --- SB
+  WK -.-> M
+
+  classDef user fill:#DCEBFF,stroke:#1D5FBF,color:#0B1F3A,stroke-width:1.5px
+  classDef app fill:#DDF5E7,stroke:#1E7F4F,color:#0B1F3A,stroke-width:1.5px
+  classDef store fill:#FFF0CC,stroke:#B27700,color:#0B1F3A,stroke-width:1.5px
+  classDef comp fill:#EADFFB,stroke:#6A3FB5,color:#0B1F3A,stroke-width:1.5px
+  classDef net fill:#D5F3F7,stroke:#0E7C8B,color:#0B1F3A,stroke-width:1.5px
+  classDef mon fill:#E9ECF0,stroke:#5A6675,color:#0B1F3A,stroke-width:1.5px
+  style K fill:#FFFFFF,stroke:#C0392B,stroke-width:2px,stroke-dasharray:6 4,color:#8E2417
+  style WK fill:#FFFFFF,stroke:#C0392B,stroke-width:2px,stroke-dasharray:6 4,color:#8E2417
