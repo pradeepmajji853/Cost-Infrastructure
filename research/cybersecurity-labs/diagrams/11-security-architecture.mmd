@@ -1,0 +1,54 @@
+%% CyberMindSpace: 11. Security architecture for labs
+flowchart TB
+  S["Student"]:::user
+  subgraph Z1["DOOR 1: public entry"]
+    WF["Web firewall + rate limits"]:::net
+  end
+  subgraph Z2["DOOR 2: website account"]
+    A["Login and backend<br/>is this student allowed?"]:::app
+    DB[("Database + secrets<br/>never reachable from labs")]:::store
+    LC["Lab controller<br/>the only one allowed to create labs"]:::app
+  end
+  subgraph Z3["DOOR 3: lab account, separate network"]
+    G["Gateway<br/>short-lived pass for one lab"]:::net
+    subgraph Z4["DOOR 4: one lab per student"]
+      L1["Student lab<br/>CPU, memory, time limits"]:::comp
+    end
+    subgraph Z5["DOOR 5: another student's lab"]
+      L2["Student lab"]:::comp
+    end
+    H["Lab server<br/>sandbox, no admin rights"]:::comp
+    EG["Outbound filter<br/>deny by default"]:::net
+  end
+  MD["Cloud metadata address<br/>169.254.169.254"]:::net
+  INT["Public internet"]:::net
+  M["Monitoring<br/>odd traffic, high CPU, long life"]:::mon
+  S --> WF
+  WF --> A
+  A --> DB
+  A --> LC
+  LC --> H
+  S --> G
+  G --> L1
+  H --- L1
+  H --- L2
+  L1 --x L2
+  L1 --x DB
+  L1 --x MD
+  L1 --> EG
+  EG --x INT
+  H -.-> M
+  EG -.-> M
+  M -->|stops bad labs| LC
+
+  classDef user fill:#DCEBFF,stroke:#1D5FBF,color:#0B1F3A,stroke-width:1.5px
+  classDef app fill:#DDF5E7,stroke:#1E7F4F,color:#0B1F3A,stroke-width:1.5px
+  classDef store fill:#FFF0CC,stroke:#B27700,color:#0B1F3A,stroke-width:1.5px
+  classDef comp fill:#EADFFB,stroke:#6A3FB5,color:#0B1F3A,stroke-width:1.5px
+  classDef net fill:#D5F3F7,stroke:#0E7C8B,color:#0B1F3A,stroke-width:1.5px
+  classDef mon fill:#E9ECF0,stroke:#5A6675,color:#0B1F3A,stroke-width:1.5px
+  style Z1 fill:#FFFFFF,stroke:#C0392B,stroke-width:2px,stroke-dasharray:6 4,color:#8E2417
+  style Z2 fill:#FFFFFF,stroke:#C0392B,stroke-width:2px,stroke-dasharray:6 4,color:#8E2417
+  style Z3 fill:#FFFFFF,stroke:#C0392B,stroke-width:2px,stroke-dasharray:6 4,color:#8E2417
+  style Z4 fill:#FFFFFF,stroke:#C0392B,stroke-width:2px,stroke-dasharray:6 4,color:#8E2417
+  style Z5 fill:#FFFFFF,stroke:#C0392B,stroke-width:2px,stroke-dasharray:6 4,color:#8E2417
