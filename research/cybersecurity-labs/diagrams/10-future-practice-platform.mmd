@@ -1,0 +1,50 @@
+%% CyberMindSpace: 10. Future practice platform for 1,000 to 2,000 learners at once
+flowchart TB
+  S["Learners"]:::user
+  U["University admins"]:::user
+  CDN["CDN + web firewall"]:::net
+  subgraph WEB["SECURITY BOUNDARY: website account"]
+    LB["Load balancer"]:::net
+    B["Website and backend<br/>several copies + login"]:::app
+    DB[("Database + standby<br/>every lab has an owner and end time")]:::store
+    Q["Queue<br/>start, stop, reset requests"]:::app
+  end
+  subgraph LABS["SECURITY BOUNDARY: lab account"]
+    LC["Lab controller + cleaner"]:::app
+    G["Lab gateways<br/>several copies"]:::net
+    subgraph B1["Lab block 1"]
+      K1["Containers<br/>On-Demand + Spot servers"]:::comp
+    end
+    subgraph B2["Lab block 2"]
+      K2["Containers<br/>On-Demand + Spot servers"]:::comp
+    end
+    VM["VM pool<br/>Windows and AD labs only"]:::comp
+    REG[("Lab images")]:::store
+  end
+  M["Central logs, abuse alerts,<br/>cost per university"]:::mon
+  S --> CDN
+  U --> CDN
+  CDN --> LB
+  LB --> B
+  B --> DB
+  B --> Q
+  Q --> LC
+  LC --> K1
+  LC --> K2
+  LC --> VM
+  S --> G
+  G --> K1
+  G --> K2
+  G --> VM
+  REG --> B1
+  REG --> B2
+  LABS -.-> M
+
+  classDef user fill:#DCEBFF,stroke:#1D5FBF,color:#0B1F3A,stroke-width:1.5px
+  classDef app fill:#DDF5E7,stroke:#1E7F4F,color:#0B1F3A,stroke-width:1.5px
+  classDef store fill:#FFF0CC,stroke:#B27700,color:#0B1F3A,stroke-width:1.5px
+  classDef comp fill:#EADFFB,stroke:#6A3FB5,color:#0B1F3A,stroke-width:1.5px
+  classDef net fill:#D5F3F7,stroke:#0E7C8B,color:#0B1F3A,stroke-width:1.5px
+  classDef mon fill:#E9ECF0,stroke:#5A6675,color:#0B1F3A,stroke-width:1.5px
+  style WEB fill:#FFFFFF,stroke:#C0392B,stroke-width:2px,stroke-dasharray:6 4,color:#8E2417
+  style LABS fill:#FFFFFF,stroke:#C0392B,stroke-width:2px,stroke-dasharray:6 4,color:#8E2417
