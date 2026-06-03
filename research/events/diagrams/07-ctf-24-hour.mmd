@@ -1,0 +1,42 @@
+%% CyberMindSpace: 7. 24-hour CTF event
+flowchart TB
+  P["Participants<br/>300 in the main example"]:::user
+  CF["CDN + web firewall<br/>absorbs the opening rush"]:::net
+  subgraph PL["SECURITY BOUNDARY: event platform"]
+    LB["Load balancer"]:::net
+    SB["Scoreboard servers x2<br/>login, challenges, scores"]:::app
+    DB[("Database<br/>two zones + backups")]:::store
+    CT["Event controller<br/>start, reset, end"]:::app
+  end
+  FS[("File storage<br/>downloads for static challenges")]:::store
+  subgraph LAB["SECURITY BOUNDARY: lab account, deleted after the event"]
+    G["Lab gateway<br/>team checks, rate limits"]:::net
+    SH["Shared challenges<br/>20 environments"]:::comp
+    OWN["Personal containers<br/>up to 150 at once"]:::comp
+    HV["A few heavy VMs<br/>one per team, short time limit"]:::comp
+  end
+  M["Live dashboard<br/>errors, capacity, cost"]:::mon
+  KILL["Automatic end<br/>all labs deleted at hour 24 + 1"]:::mon
+  P --> CF
+  CF --> LB
+  CF --> FS
+  LB --> SB
+  SB --> DB
+  SB --> CT
+  CT --> OWN
+  CT --> HV
+  P --> G
+  G --> SH
+  G --> OWN
+  G --> HV
+  LAB -.-> M
+  KILL -.-> LAB
+
+  classDef user fill:#DCEBFF,stroke:#1D5FBF,color:#0B1F3A,stroke-width:1.5px
+  classDef app fill:#DDF5E7,stroke:#1E7F4F,color:#0B1F3A,stroke-width:1.5px
+  classDef store fill:#FFF0CC,stroke:#B27700,color:#0B1F3A,stroke-width:1.5px
+  classDef comp fill:#EADFFB,stroke:#6A3FB5,color:#0B1F3A,stroke-width:1.5px
+  classDef net fill:#D5F3F7,stroke:#0E7C8B,color:#0B1F3A,stroke-width:1.5px
+  classDef mon fill:#E9ECF0,stroke:#5A6675,color:#0B1F3A,stroke-width:1.5px
+  style PL fill:#FFFFFF,stroke:#C0392B,stroke-width:2px,stroke-dasharray:6 4,color:#8E2417
+  style LAB fill:#FFFFFF,stroke:#C0392B,stroke-width:2px,stroke-dasharray:6 4,color:#8E2417
