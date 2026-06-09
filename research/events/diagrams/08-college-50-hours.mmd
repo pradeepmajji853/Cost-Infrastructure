@@ -1,0 +1,41 @@
+%% CyberMindSpace: 8. 50-hour college programme, 60 students
+flowchart TB
+  ST["60 students<br/>college lab or home"]:::user
+  T["Trainer<br/>starts and resets labs"]:::user
+  subgraph APP["SECURITY BOUNDARY: one small always-on server, 30 days"]
+    W["Website + login"]:::app
+    G["Lab gateway"]:::net
+    C["Lab controller<br/>+ class timetable"]:::app
+    DB[("Database<br/>students, progress")]:::store
+  end
+  subgraph LAB["SECURITY BOUNDARY: lab servers, no internet"]
+    W1["Lab server 1<br/>about 22 containers"]:::comp
+    W2["Lab server 2<br/>about 22 containers"]:::comp
+    W3["Lab server 3<br/>about 22 containers"]:::comp
+    PR["Practice server<br/>open 4 hours a day"]:::comp
+  end
+  BK[("Backups + lab images")]:::store
+  M["Alert: lab server on<br/>outside the timetable"]:::mon
+  ST --> W
+  T --> W
+  W --> DB
+  W --> C
+  ST --> G
+  G --> W1
+  G --> W2
+  G --> W3
+  G --> PR
+  C -->|timetable on / off| LAB
+  C --> PR
+  DB --> BK
+  BK --> LAB
+  LAB -.-> M
+
+  classDef user fill:#DCEBFF,stroke:#1D5FBF,color:#0B1F3A,stroke-width:1.5px
+  classDef app fill:#DDF5E7,stroke:#1E7F4F,color:#0B1F3A,stroke-width:1.5px
+  classDef store fill:#FFF0CC,stroke:#B27700,color:#0B1F3A,stroke-width:1.5px
+  classDef comp fill:#EADFFB,stroke:#6A3FB5,color:#0B1F3A,stroke-width:1.5px
+  classDef net fill:#D5F3F7,stroke:#0E7C8B,color:#0B1F3A,stroke-width:1.5px
+  classDef mon fill:#E9ECF0,stroke:#5A6675,color:#0B1F3A,stroke-width:1.5px
+  style APP fill:#FFFFFF,stroke:#C0392B,stroke-width:2px,stroke-dasharray:6 4,color:#8E2417
+  style LAB fill:#FFFFFF,stroke:#C0392B,stroke-width:2px,stroke-dasharray:6 4,color:#8E2417
