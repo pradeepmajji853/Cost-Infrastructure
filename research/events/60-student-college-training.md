@@ -55,3 +55,51 @@ A full 730-hour month of "never switched off" is about 1% more than the 30-day c
 | Own Windows VM (AWS) | ₹55,101 | ₹92,969 | ₹5,85,137 |
 
 **15 or 30 labs at once** means fewer students are active together. If you split 60 students into 4 groups of 15, each group still needs its own 50 hours, so lab servers run four times longer. You then pay the same or slightly more for labs than with 60 at once.
+
+## Cost per person and per hour (60 labs at once, class + practice, before GST)
+
+| Model | Per student | Per training hour | Per student per training hour |
+| --- | ---: | ---: | ---: |
+| Shared Docker labs (AWS) | ₹144 | ₹172 | ₹2.87 |
+| Own Docker lab (AWS) | ₹215 | ₹259 | ₹4.31 |
+| Own Docker lab (DigitalOcean Bangalore) | ₹154 | ₹184 | ₹3.07 |
+| Own Linux VM (AWS) | ₹593 | ₹711 | ₹11.85 |
+| Own Windows VM (AWS) | ₹1,313 | ₹1,576 | ₹26.26 |
+
+## What the estimate includes
+
+| | Shared Docker | Own Docker (AWS) | Own Docker (DigitalOcean) | Own Linux VM |
+|---|---|---|---|---|
+| Labs | 10 shared environments | 60 containers, 1 GB each | 60 containers, 1 GB each | 60 machines |
+| Lab computers | 1 of 8 vCPU, 32 GB | 3 of 8 vCPU, 32 GB | 6 of 8 vCPU, 16 GB | 60 of 2 vCPU, 4 GB |
+| Always-on server | 2 vCPU, 4 GB | 2 vCPU, 4 GB | 2 vCPU, 4 GB | 2 vCPU, 4 GB |
+| Lab storage | 100 GB | 300 GB | Included | 1,200 GB saved disks |
+| Internet traffic | 120 GB | 120 GB | Included | 120 GB |
+| Lab runtime in class | 62.5 hours | 62.5 hours | 62.5 hours | 62.5 hours |
+
+Example for one line: 3 lab servers x 62.5 hours x ₹20.54 = ₹3,850.
+
+## Scheduled, or always running?
+
+| 60 labs at once | Class + practice | Never switched off | Waste |
+| --- | ---: | ---: | ---: |
+| Shared Docker labs (AWS) | ₹8,617 | ₹19,959 | 2.3x |
+| Own Docker lab (AWS) | ₹12,928 | ₹51,881 | 4.0x |
+| Own Docker lab (DigitalOcean Bangalore) | ₹9,216 | ₹59,718 | 6.5x |
+| Own Linux VM (AWS) | ₹35,552 | ₹1,96,704 | 5.5x |
+| Own Windows VM (AWS) | ₹78,787 | ₹4,95,879 | 6.3x |
+
+Leaving 60 Linux VMs running costs ₹1,96,704 for 30 days. The same class, planned well, costs ₹35,552, or ₹12,928 with containers.
+
+## How to run it
+
+1. Put the class timetable into the lab controller. Start servers 15 minutes before class and delete them 15 minutes after.
+2. Save answers and scores to the database. Throw the labs away.
+3. Keep one practice server open 4 hours in the evening.
+4. Use VMs only for the Windows sessions. Delete their disks after the class.
+5. Set an alarm for any lab server that is on outside the timetable.
+6. Try the full class size once before day one, from the college's own network. Ask the college IT team to allow your website address. The college internet connection is a common weak point.
+
+## Our recommendation
+
+Use one container per student. Budget about **₹20,000 including GST** for the 30 days: ₹15,254 on AWS, or ₹10,875 on DigitalOcean, plus a rehearsal and small surprises. If the course has Windows sessions, add those hours as VMs: 60 Windows machines for 10 class hours cost about ₹6,499 before GST and disks.
